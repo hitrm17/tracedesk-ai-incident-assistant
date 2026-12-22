@@ -1,0 +1,18 @@
+{
+"SQL01":["Trying to restore a batch twice gives duplicate records on the key"],
+"SQL02":["The parent id in my order details has no corresponding sale"],
+"SQL03":["Failure on INSERT when a required column contains NULL"],
+"SQL04":["SQLite says there is no such table called customers"],
+"SQL05":["Renamed columns made all of the selects fail"],
+"SQL06":["Background worker holds a database write lock"],
+"SQL07":["Each row has fewer values than the statement expects to bind"],
+"PY01":["Can't read JSON with a comma before the closing brace"],
+"PY02":["invalid continuation byte when decoding a downloaded file"],
+"PY03":["ValueError parsing int from price text with a dot"],
+"PY04":["Parsing incoming dates with a different format"],
+"PY05":["KeyError while reading an optional dictionary attribute"],
+"PY06":["The divisor is zero after removing inactive customers"],
+"PY07":["Extra keys when serializing a CSV row"],
+"PY08":["Unsupported operand types while summing a number and some text"],
+"unknown":["How do I rotate a database password?","I want to send CSVs by email","Azure account provisioning failed","What is the Python version on the worker?","How to limit storage on sqlite?","Can I publish JSON over HTTP?"]
+}

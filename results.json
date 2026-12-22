@@ -1,0 +1,845 @@
+{
+  "metrics": {
+    "exception": {
+      "n": 15,
+      "word_top1": 15,
+      "hybrid_top1": 15,
+      "top3": 15,
+      "mrr": 1.0,
+      "served": 12,
+      "correct_served": 12
+    },
+    "paraphrase": {
+      "n": 30,
+      "word_top1": 29,
+      "hybrid_top1": 29,
+      "top3": 30,
+      "mrr": 0.9833,
+      "served": 29,
+      "correct_served": 28
+    },
+    "combined": {
+      "n": 45,
+      "word_top1": 44,
+      "hybrid_top1": 44,
+      "top3": 45,
+      "mrr": 0.9889,
+      "served": 41,
+      "correct_served": 40
+    },
+    "unknown": {
+      "n": 12,
+      "withheld": 12
+    }
+  },
+  "details": [
+    {
+      "group": "exception",
+      "query": "IntegrityError: UNIQUE constraint failed: sales.id",
+      "expected": "SQL01",
+      "word": "SQL01",
+      "top": "SQL01",
+      "rank": 1,
+      "status": "Needs clarification",
+      "score": 0.2306
+    },
+    {
+      "group": "exception",
+      "query": "IntegrityError: FOREIGN KEY constraint failed",
+      "expected": "SQL02",
+      "word": "SQL02",
+      "top": "SQL02",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.411
+    },
+    {
+      "group": "exception",
+      "query": "IntegrityError: NOT NULL constraint failed: sales.total",
+      "expected": "SQL03",
+      "word": "SQL03",
+      "top": "SQL03",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.3642
+    },
+    {
+      "group": "exception",
+      "query": "OperationalError: no such table: archive",
+      "expected": "SQL04",
+      "word": "SQL04",
+      "top": "SQL04",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.3444
+    },
+    {
+      "group": "exception",
+      "query": "OperationalError: no such column: price",
+      "expected": "SQL05",
+      "word": "SQL05",
+      "top": "SQL05",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.449
+    },
+    {
+      "group": "exception",
+      "query": "OperationalError: database is locked",
+      "expected": "SQL06",
+      "word": "SQL06",
+      "top": "SQL06",
+      "rank": 1,
+      "status": "Needs clarification",
+      "score": 0.2425
+    },
+    {
+      "group": "exception",
+      "query": "ProgrammingError: Incorrect number of bindings supplied. The current statement uses 1, and there are 2 supplied.",
+      "expected": "SQL07",
+      "word": "SQL07",
+      "top": "SQL07",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.3918
+    },
+    {
+      "group": "exception",
+      "query": "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+      "expected": "PY01",
+      "word": "PY01",
+      "top": "PY01",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.4801
+    },
+    {
+      "group": "exception",
+      "query": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte",
+      "expected": "PY02",
+      "word": "PY02",
+      "top": "PY02",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.5499
+    },
+    {
+      "group": "exception",
+      "query": "ValueError: invalid literal for int() with base 10: '2.50'",
+      "expected": "PY03",
+      "word": "PY03",
+      "top": "PY03",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.3822
+    },
+    {
+      "group": "exception",
+      "query": "ValueError: time data '01/12/2026' does not match format '%Y-%m-%d'",
+      "expected": "PY04",
+      "word": "PY04",
+      "top": "PY04",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.4746
+    },
+    {
+      "group": "exception",
+      "query": "KeyError: 'customer_id'",
+      "expected": "PY05",
+      "word": "PY05",
+      "top": "PY05",
+      "rank": 1,
+      "status": "Needs clarification",
+      "score": 0.1359
+    },
+    {
+      "group": "exception",
+      "query": "ZeroDivisionError: division by zero",
+      "expected": "PY06",
+      "word": "PY06",
+      "top": "PY06",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.361
+    },
+    {
+      "group": "exception",
+      "query": "ValueError: dict contains fields not in fieldnames: 'region'",
+      "expected": "PY07",
+      "word": "PY07",
+      "top": "PY07",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.4517
+    },
+    {
+      "group": "exception",
+      "query": "TypeError: unsupported operand type(s) for +: 'int' and 'str'",
+      "expected": "PY08",
+      "word": "PY08",
+      "top": "PY08",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.502
+    },
+    {
+      "group": "paraphrase",
+      "query": "A replay inserted a customer that already exists",
+      "expected": "SQL01",
+      "word": "SQL01",
+      "top": "SQL01",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.3998
+    },
+    {
+      "group": "paraphrase",
+      "query": "Why are repeated primary keys stopping my import?",
+      "expected": "SQL01",
+      "word": "SQL01",
+      "top": "SQL01",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.2365
+    },
+    {
+      "group": "paraphrase",
+      "query": "Child records are arriving before the parent rows",
+      "expected": "SQL02",
+      "word": "SQL02",
+      "top": "SQL02",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.5084
+    },
+    {
+      "group": "paraphrase",
+      "query": "How can I investigate orphan records in a relationship?",
+      "expected": "SQL02",
+      "word": "SQL02",
+      "top": "SQL02",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.3492
+    },
+    {
+      "group": "paraphrase",
+      "query": "Loader sends None into a mandatory column",
+      "expected": "SQL03",
+      "word": "SQL03",
+      "top": "SQL03",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.3171
+    },
+    {
+      "group": "paraphrase",
+      "query": "Inserting a blank into a non nullable field",
+      "expected": "SQL03",
+      "word": "SQL03",
+      "top": "SQL03",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.4092
+    },
+    {
+      "group": "paraphrase",
+      "query": "After deployment a table is missing in this database",
+      "expected": "SQL04",
+      "word": "SQL04",
+      "top": "SQL04",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.4308
+    },
+    {
+      "group": "paraphrase",
+      "query": "Query cannot find the relation after migration",
+      "expected": "SQL04",
+      "word": "SQL04",
+      "top": "SQL04",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.4122
+    },
+    {
+      "group": "paraphrase",
+      "query": "An old query uses a renamed column",
+      "expected": "SQL05",
+      "word": "SQL05",
+      "top": "SQL05",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.4405
+    },
+    {
+      "group": "paraphrase",
+      "query": "Selected field disappeared after schema changes",
+      "expected": "SQL05",
+      "word": "SQL05",
+      "top": "SQL05",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.3901
+    },
+    {
+      "group": "paraphrase",
+      "query": "A second writer waits while the first transaction is active",
+      "expected": "SQL06",
+      "word": "SQL06",
+      "top": "SQL06",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.406
+    },
+    {
+      "group": "paraphrase",
+      "query": "Concurrent ingestion leaves sqlite busy",
+      "expected": "SQL06",
+      "word": "SQL06",
+      "top": "SQL06",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.4269
+    },
+    {
+      "group": "paraphrase",
+      "query": "SQL has three placeholders but my tuple has two items",
+      "expected": "SQL07",
+      "word": "SQL07",
+      "top": "SQL07",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.4818
+    },
+    {
+      "group": "paraphrase",
+      "query": "Query parameter counts do not line up",
+      "expected": "SQL07",
+      "word": "SQL07",
+      "top": "SQL07",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.3168
+    },
+    {
+      "group": "paraphrase",
+      "query": "Why do single quotes break the json parser?",
+      "expected": "PY01",
+      "word": "PY01",
+      "top": "PY01",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.4223
+    },
+    {
+      "group": "paraphrase",
+      "query": "Object has a trailing comma after the last property",
+      "expected": "PY01",
+      "word": "PY01",
+      "top": "PY01",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.3468
+    },
+    {
+      "group": "paraphrase",
+      "query": "Import stops on an accented byte in my csv",
+      "expected": "PY02",
+      "word": "PY02",
+      "top": "PY02",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.3311
+    },
+    {
+      "group": "paraphrase",
+      "query": "Source was latin but reader assumes utf8",
+      "expected": "PY02",
+      "word": "PY02",
+      "top": "PY02",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.3032
+    },
+    {
+      "group": "paraphrase",
+      "query": "Converting a decimal string to an integer throws an error",
+      "expected": "PY03",
+      "word": "PY03",
+      "top": "PY03",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.3904
+    },
+    {
+      "group": "paraphrase",
+      "query": "An amount cannot be cast to int",
+      "expected": "PY03",
+      "word": "PY03",
+      "top": "PY03",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.3087
+    },
+    {
+      "group": "paraphrase",
+      "query": "Date parser mixes the month and day",
+      "expected": "PY04",
+      "word": "PY04",
+      "top": "PY04",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.536
+    },
+    {
+      "group": "paraphrase",
+      "query": "strptime is rejecting an incoming timestamp",
+      "expected": "PY04",
+      "word": "PY04",
+      "top": "PY04",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.3395
+    },
+    {
+      "group": "paraphrase",
+      "query": "Payload arrives without the dictionary key I need",
+      "expected": "PY05",
+      "word": "PY05",
+      "top": "PY05",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.3923
+    },
+    {
+      "group": "paraphrase",
+      "query": "One record lacks a required attribute",
+      "expected": "PY05",
+      "word": "PY05",
+      "top": "PY05",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.3033
+    },
+    {
+      "group": "paraphrase",
+      "query": "Filter removed all rows before a ratio calculation",
+      "expected": "PY06",
+      "word": "PY06",
+      "top": "PY06",
+      "rank": 1,
+      "status": "No reliable match",
+      "score": 0.2941
+    },
+    {
+      "group": "paraphrase",
+      "query": "Cannot divide by an empty denominator",
+      "expected": "PY06",
+      "word": "PY06",
+      "top": "PY06",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.5635
+    },
+    {
+      "group": "paraphrase",
+      "query": "CSV export rejects an extra field",
+      "expected": "PY07",
+      "word": "PY07",
+      "top": "PY07",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.4426
+    },
+    {
+      "group": "paraphrase",
+      "query": "DictWriter header does not include every incoming key",
+      "expected": "PY07",
+      "word": "PY07",
+      "top": "PY07",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.2608
+    },
+    {
+      "group": "paraphrase",
+      "query": "Python will not add a string and an integer",
+      "expected": "PY08",
+      "word": "PY03",
+      "top": "PY03",
+      "rank": 2,
+      "status": "Guide found",
+      "score": 0.2364
+    },
+    {
+      "group": "paraphrase",
+      "query": "Addition fails with mixed operand types",
+      "expected": "PY08",
+      "word": "PY08",
+      "top": "PY08",
+      "rank": 1,
+      "status": "Guide found",
+      "score": 0.5091
+    },
+    {
+      "group": "unknown",
+      "query": "How can I ask for annual leave?",
+      "expected": "unknown",
+      "word": "SQL01",
+      "top": "PY03",
+      "rank": null,
+      "status": "No reliable match",
+      "score": 0.0061
+    },
+    {
+      "group": "unknown",
+      "query": "Email delivery is delayed",
+      "expected": "unknown",
+      "word": "SQL01",
+      "top": "SQL05",
+      "rank": null,
+      "status": "No reliable match",
+      "score": 0.0175
+    },
+    {
+      "group": "unknown",
+      "query": "Laptop display is flickering",
+      "expected": "unknown",
+      "word": "SQL01",
+      "top": "SQL01",
+      "rank": null,
+      "status": "No reliable match",
+      "score": 0.0184
+    },
+    {
+      "group": "unknown",
+      "query": "How much does cloud storage cost?",
+      "expected": "unknown",
+      "word": "PY04",
+      "top": "PY04",
+      "rank": null,
+      "status": "No reliable match",
+      "score": 0.1706
+    },
+    {
+      "group": "unknown",
+      "query": "Airport transfer times",
+      "expected": "unknown",
+      "word": "SQL01",
+      "top": "SQL06",
+      "rank": null,
+      "status": "No reliable match",
+      "score": 0.0323
+    },
+    {
+      "group": "unknown",
+      "query": "Cannot sign in to the portal",
+      "expected": "unknown",
+      "word": "SQL01",
+      "top": "SQL02",
+      "rank": null,
+      "status": "No reliable match",
+      "score": 0.0114
+    },
+    {
+      "group": "unknown",
+      "query": "Recommend a laptop for my team",
+      "expected": "unknown",
+      "word": "SQL01",
+      "top": "PY01",
+      "rank": null,
+      "status": "No reliable match",
+      "score": 0.0167
+    },
+    {
+      "group": "unknown",
+      "query": "Can we increase the database storage quota?",
+      "expected": "unknown",
+      "word": "SQL04",
+      "top": "SQL04",
+      "rank": null,
+      "status": "No reliable match",
+      "score": 0.3052
+    },
+    {
+      "group": "unknown",
+      "query": "My printer is jammed",
+      "expected": "unknown",
+      "word": "SQL01",
+      "top": "PY03",
+      "rank": null,
+      "status": "No reliable match",
+      "score": 0.0125
+    },
+    {
+      "group": "unknown",
+      "query": "Can I book a meeting room?",
+      "expected": "unknown",
+      "word": "SQL01",
+      "top": "PY01",
+      "rank": null,
+      "status": "No reliable match",
+      "score": 0.0104
+    },
+    {
+      "group": "unknown",
+      "query": "JSON response is too large for a mobile device",
+      "expected": "unknown",
+      "word": "PY01",
+      "top": "PY01",
+      "rank": null,
+      "status": "No reliable match",
+      "score": 0.3902
+    },
+    {
+      "group": "unknown",
+      "query": "Change the timezone of my dashboard",
+      "expected": "unknown",
+      "word": "PY04",
+      "top": "PY04",
+      "rank": null,
+      "status": "No reliable match",
+      "score": 0.1956
+    }
+  ],
+  "holdout": {
+    "metrics": {
+      "paraphrase": {
+        "n": 15,
+        "word_top1": 13,
+        "hybrid_top1": 14,
+        "top3": 15,
+        "mrr": 0.9556,
+        "served": 12,
+        "correct_served": 12
+      },
+      "combined": {
+        "n": 15,
+        "word_top1": 13,
+        "hybrid_top1": 14,
+        "top3": 15,
+        "mrr": 0.9556,
+        "served": 12,
+        "correct_served": 12
+      },
+      "unknown": {
+        "n": 6,
+        "withheld": 6
+      }
+    },
+    "details": [
+      {
+        "group": "paraphrase",
+        "query": "Trying to restore a batch twice gives duplicate records on the key",
+        "expected": "SQL01",
+        "word": "SQL01",
+        "top": "SQL01",
+        "rank": 1,
+        "status": "Guide found",
+        "score": 0.4497
+      },
+      {
+        "group": "paraphrase",
+        "query": "The parent id in my order details has no corresponding sale",
+        "expected": "SQL02",
+        "word": "SQL02",
+        "top": "SQL02",
+        "rank": 1,
+        "status": "Guide found",
+        "score": 0.333
+      },
+      {
+        "group": "paraphrase",
+        "query": "Failure on INSERT when a required column contains NULL",
+        "expected": "SQL03",
+        "word": "SQL03",
+        "top": "SQL03",
+        "rank": 1,
+        "status": "Guide found",
+        "score": 0.3438
+      },
+      {
+        "group": "paraphrase",
+        "query": "SQLite says there is no such table called customers",
+        "expected": "SQL04",
+        "word": "SQL04",
+        "top": "SQL04",
+        "rank": 1,
+        "status": "Guide found",
+        "score": 0.299
+      },
+      {
+        "group": "paraphrase",
+        "query": "Renamed columns made all of the selects fail",
+        "expected": "SQL05",
+        "word": "PY05",
+        "top": "SQL05",
+        "rank": 1,
+        "status": "No reliable match",
+        "score": 0.2159
+      },
+      {
+        "group": "paraphrase",
+        "query": "Background worker holds a database write lock",
+        "expected": "SQL06",
+        "word": "SQL06",
+        "top": "SQL06",
+        "rank": 1,
+        "status": "Guide found",
+        "score": 0.4153
+      },
+      {
+        "group": "paraphrase",
+        "query": "Each row has fewer values than the statement expects to bind",
+        "expected": "SQL07",
+        "word": "SQL07",
+        "top": "SQL07",
+        "rank": 1,
+        "status": "Guide found",
+        "score": 0.2726
+      },
+      {
+        "group": "paraphrase",
+        "query": "Can't read JSON with a comma before the closing brace",
+        "expected": "PY01",
+        "word": "PY01",
+        "top": "PY01",
+        "rank": 1,
+        "status": "Guide found",
+        "score": 0.3483
+      },
+      {
+        "group": "paraphrase",
+        "query": "invalid continuation byte when decoding a downloaded file",
+        "expected": "PY02",
+        "word": "PY02",
+        "top": "PY02",
+        "rank": 1,
+        "status": "Guide found",
+        "score": 0.4099
+      },
+      {
+        "group": "paraphrase",
+        "query": "ValueError parsing int from price text with a dot",
+        "expected": "PY03",
+        "word": "PY02",
+        "top": "PY02",
+        "rank": 3,
+        "status": "No reliable match",
+        "score": 0.1525
+      },
+      {
+        "group": "paraphrase",
+        "query": "Parsing incoming dates with a different format",
+        "expected": "PY04",
+        "word": "PY04",
+        "top": "PY04",
+        "rank": 1,
+        "status": "Guide found",
+        "score": 0.3226
+      },
+      {
+        "group": "paraphrase",
+        "query": "KeyError while reading an optional dictionary attribute",
+        "expected": "PY05",
+        "word": "PY05",
+        "top": "PY05",
+        "rank": 1,
+        "status": "Guide found",
+        "score": 0.3848
+      },
+      {
+        "group": "paraphrase",
+        "query": "The divisor is zero after removing inactive customers",
+        "expected": "PY06",
+        "word": "PY06",
+        "top": "PY06",
+        "rank": 1,
+        "status": "No reliable match",
+        "score": 0.2061
+      },
+      {
+        "group": "paraphrase",
+        "query": "Extra keys when serializing a CSV row",
+        "expected": "PY07",
+        "word": "PY07",
+        "top": "PY07",
+        "rank": 1,
+        "status": "Guide found",
+        "score": 0.4531
+      },
+      {
+        "group": "paraphrase",
+        "query": "Unsupported operand types while summing a number and some text",
+        "expected": "PY08",
+        "word": "PY08",
+        "top": "PY08",
+        "rank": 1,
+        "status": "Guide found",
+        "score": 0.4159
+      },
+      {
+        "group": "unknown",
+        "query": "How do I rotate a database password?",
+        "expected": "unknown",
+        "word": "SQL04",
+        "top": "SQL04",
+        "rank": null,
+        "status": "No reliable match",
+        "score": 0.3028
+      },
+      {
+        "group": "unknown",
+        "query": "I want to send CSVs by email",
+        "expected": "unknown",
+        "word": "SQL01",
+        "top": "PY07",
+        "rank": null,
+        "status": "No reliable match",
+        "score": 0.0158
+      },
+      {
+        "group": "unknown",
+        "query": "Azure account provisioning failed",
+        "expected": "unknown",
+        "word": "PY08",
+        "top": "PY08",
+        "rank": null,
+        "status": "No reliable match",
+        "score": 0.1261
+      },
+      {
+        "group": "unknown",
+        "query": "What is the Python version on the worker?",
+        "expected": "unknown",
+        "word": "SQL05",
+        "top": "SQL06",
+        "rank": null,
+        "status": "No reliable match",
+        "score": 0.1421
+      },
+      {
+        "group": "unknown",
+        "query": "How to limit storage on sqlite?",
+        "expected": "unknown",
+        "word": "SQL06",
+        "top": "SQL06",
+        "rank": null,
+        "status": "No reliable match",
+        "score": 0.1588
+      },
+      {
+        "group": "unknown",
+        "query": "Can I publish JSON over HTTP?",
+        "expected": "unknown",
+        "word": "PY01",
+        "top": "PY01",
+        "rank": null,
+        "status": "No reliable match",
+        "score": 0.4052
+      }
+    ]
+  }
+}

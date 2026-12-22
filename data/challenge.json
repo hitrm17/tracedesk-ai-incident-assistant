@@ -1,0 +1,18 @@
+{
+"SQL01":["A replay inserted a customer that already exists","Why are repeated primary keys stopping my import?"],
+"SQL02":["Child records are arriving before the parent rows","How can I investigate orphan records in a relationship?"],
+"SQL03":["Loader sends None into a mandatory column","Inserting a blank into a non nullable field"],
+"SQL04":["After deployment a table is missing in this database","Query cannot find the relation after migration"],
+"SQL05":["An old query uses a renamed column","Selected field disappeared after schema changes"],
+"SQL06":["A second writer waits while the first transaction is active","Concurrent ingestion leaves sqlite busy"],
+"SQL07":["SQL has three placeholders but my tuple has two items","Query parameter counts do not line up"],
+"PY01":["Why do single quotes break the json parser?","Object has a trailing comma after the last property"],
+"PY02":["Import stops on an accented byte in my csv","Source was latin but reader assumes utf8"],
+"PY03":["Converting a decimal string to an integer throws an error","An amount cannot be cast to int"],
+"PY04":["Date parser mixes the month and day","strptime is rejecting an incoming timestamp"],
+"PY05":["Payload arrives without the dictionary key I need","One record lacks a required attribute"],
+"PY06":["Filter removed all rows before a ratio calculation","Cannot divide by an empty denominator"],
+"PY07":["CSV export rejects an extra field","DictWriter header does not include every incoming key"],
+"PY08":["Python will not add a string and an integer","Addition fails with mixed operand types"],
+"unknown":["How can I ask for annual leave?","Email delivery is delayed","Laptop display is flickering","How much does cloud storage cost?","Airport transfer times","Cannot sign in to the portal","Recommend a laptop for my team","Can we increase the database storage quota?","My printer is jammed","Can I book a meeting room?","JSON response is too large for a mobile device","Change the timezone of my dashboard"]
+}

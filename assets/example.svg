@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="376" viewBox="0 0 1120 376" role="img" aria-labelledby="title desc">
+<title id="title">How TraceDesk handles a SQLite foreign key error</title>
+<desc id="desc">The sample error matches the SQL02 guide for a missing parent row. The guide suggests a check, a change and a way to verify the result.</desc>
+<rect width="1120" height="376" fill="#10273e" rx="18"/>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<g fill="#b2b1ff" font-size="14" font-weight="bold" letter-spacing="1.5"><text x="34" y="49">EXAMPLE INCIDENT</text></g>
+<g font-size="22" font-family="DejaVu Sans Mono,monospace" fill="white">
+<text x="34" y="105">IntegrityError:</text>
+<text x="34" y="140">FOREIGN KEY constraint</text>
+<text x="34" y="175">failed</text></g>
+<path d="M34 219h341" stroke="#37526e"/><g fill="#bfcee1" font-size="17"><text x="34" y="257">A child row refers to a sale</text><text x="34" y="282">that is missing from the</text><text x="34" y="307">parent table.</text></g>
+<rect x="408" y="18" width="694" height="340" rx="13" fill="#f9faff"/>
+<g fill="#5047a5" font-size="14" font-weight="bold" letter-spacing="1.3"><text x="437" y="56">SQLITE   /   SQL02</text></g>
+<rect x="907" y="33" width="166" height="34" rx="17" fill="#d5f4ea"/><text x="990" y="56" text-anchor="middle" fill="#0b644e" font-weight="bold" font-size="15">Guide found</text>
+<text x="437" y="100" font-weight="bold" fill="#112a44" font-size="27">Missing parent row</text>
+<g fill="#5047a5" font-size="17" font-weight="bold"><text x="437" y="153">Inspect</text><text x="437" y="226">Action</text><text x="437" y="299">Verify</text></g>
+<path d="M437 120h635M437 193h635M437 266h635" stroke="#dfe1ec"/>
+<g fill="#233c56" font-size="17">
+<text x="535" y="153">Join incoming child keys to the parent table and</text><text x="535" y="176">inspect unmatched values.</text>
+<text x="535" y="226">Load the required parent records first or quarantine</text><text x="535" y="249">unmatched rows. Keep key checks enabled.</text>
+<text x="535" y="299">Run a foreign key check and confirm there are no</text><text x="535" y="322">new orphan rows.</text>
+</g></g></svg>

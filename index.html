@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TraceDesk • Applied ML</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#172b40;font:15px/1.5 "Segoe UI",Arial,sans-serif;--accent:#4b45af;--light:#efedff}
+header,footer,.line,.brand,.icons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:16px max(5%,(100% - 1140px)/2);background:#13283e;color:white}header a{color:#eef4ff}a{color:var(--accent);text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+.brand{font-size:21px;font-weight:700;letter-spacing:-.6px}.badge{padding:4px 10px;border:1px solid #577187;border-radius:20px;color:#d3e2f4;font-size:12px}.brand svg{width:30px;height:30px}nav{display:flex;gap:22px;font-size:13px;align-items:center}main{max-width:1140px;width:90%;margin:32px auto}h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1.25px;margin:3px 0;line-height:1.23}h2{font-size:18px;margin:0;letter-spacing:-.4px}h3{margin:4px 0;font-size:16px}p{margin:6px 0;color:#52667a}small,.small{font-size:13px;color:#506578}.eyebrow{font-size:11px;color:var(--accent);letter-spacing:1.65px;font-weight:bold;text-transform:uppercase}
+.grid{display:grid;grid-template-columns: .94fr 1.2fr;align-items:start;gap:22px;margin:24px 0}section{background:#fff;border:1px solid #dce4ed;border-radius:15px;padding:22px;box-shadow:0 4px 12px #102c4610;min-width:0}
+label{display:block;font-weight:600;margin:15px 0 6px;font-size:14px}button,select,textarea{border:1px solid #c8d4de;border-radius:8px;max-width:100%;font:inherit;cursor:pointer;padding:9px 12px;background:#fff;color:inherit}textarea{display:block;cursor:text;width:100%;font:14px/1.55 Consolas,monospace;resize:vertical;background:#f9fbfc;min-height:92px}button{font-size:13px;font-weight:600;color:var(--accent)}button:hover{background:var(--light)}.go{background:var(--accent);color:white;width:100%;font-size:15px;padding:12px;border:0;margin:18px 0 6px}.go:hover{background:var(--accent);filter:brightness(.9)}button:disabled{opacity:.5}
+select{font-size:14px}footer{border-top:1px solid #d7e1e7;padding-top:14px;font-size:13px;color:#54677c}.note{margin:16px 0 8px;border-radius:10px;background:var(--light);padding:14px 16px}.warn{background:#fff4df;color:#84430d}.good{background:#e4f6ee;color:#11634f}
+table{width:100%;font-size:13px;border-collapse:collapse;text-align:left}td,th{padding:10px 5px;border-bottom:1px solid #e2eaf0;vertical-align:top}th{font-weight:600;color:#516678}td{overflow-wrap:anywhere}.scroll{overflow-x:auto}details{padding:12px 0;border-bottom:1px solid #dce4ed;font-size:14px}summary{cursor:pointer;font-weight:600;color:var(--accent)}.pill{font-size:12px;font-weight:bold;color:var(--accent);padding:4px 8px;background:var(--light);border-radius:6px}.list{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.steps{display:grid;grid-template-columns:26px 1fr;gap:12px;margin:14px 0}.num{height:25px;text-align:center;background:var(--light);color:var(--accent);border-radius:25px;font-weight:bold}.steps p{margin:2px 0}#result{overflow-wrap:anywhere}
+@media(max-width:850px){.grid{grid-template-columns:1fr}main{margin:22px auto}section{padding:15px}.badge{display:none}nav{gap:12px}header{padding:12px 5%}}
+</style>
+<header><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="#bcbaff" stroke-width="3" stroke-linecap="round"><path d="M4 8l8 8-8 8 M15 24h13 M18 8h10"/></svg>TraceDesk</div><nav><span class="badge">● &nbsp; Local demo</span><a href="/docs" target="_blank">API docs ↗</a><a href="/benchmark" target="_blank">Benchmark ↗</a></nav></header>
+<main><div class="eyebrow">Incident retrieval</div><h1>Find a runbook for a pipeline error</h1><p>Search 15 troubleshooting guides by error message or plain-language description.</p>
+<div class="grid"><section><div class="line"><h2>Incident details</h2><a class="small" href="/guides" target="_blank">Browse guides ↗</a></div>
+<label for="q">Redacted message</label><textarea id="q" rows="4" maxlength="2000">IntegrityError: FOREIGN KEY constraint failed</textarea>
+<div id="chips" class="list"></div>
+<label for="area">Search within</label><select id="area" style="width:100%"><option>All</option><option>SQLite</option><option>Python</option><option>JSON</option><option>CSV</option><option>Text</option></select>
+<label><input type="checkbox" id="local"> Use optional local model to select a step</label>
+<button class="go" id="go">Find guidance →</button>
+<p class="small">Remove any secrets or personal information. No commands are executed. The optional selector requires a local Ollama model.</p></section>
+<section><div class="line"><h2>Retrieved guidance</h2><button id="save" disabled>Export JSON ↓</button></div><div id="result" aria-live="polite">Loading example…</div></section></div>
+<footer><span>Search uses BM25 and word and character TF-IDF. Scores indicate relevance, not probability.</span><a href="/health" target="_blank">Service status ↗</a></footer>
+</main>
+<script>
+/* offline index */
+const offline=typeof M !== 'undefined'
+if(offline){
+ document.querySelector('nav').textContent='Offline demo  /  On-device search'
+ document.querySelectorAll('a').forEach(e=>e.hidden=true)
+ document.getElementById('local').parentElement.style.display='none'
+ document.querySelector('section p.small').textContent='Use redacted examples only. All searches stay in this browser.'
+}
+const $=id=>document.getElementById(id),esc=x=>String(x??'—').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+let current,revision=0
+function reset(){revision++;current=null;$('save').disabled=true;$('result').textContent='Input changed. Run the analysis again.'}
+async function run(){
+ const ticket=++revision
+ $('go').disabled=true;$('save').disabled=true;$('result').textContent='Analysing…'
+ try{
+ const input=payload()
+ if(input.query.trim().length<2 || input.query.length>2000)throw Error('Enter 2 to 2,000 characters.')
+ let data
+ if(offline){data=calculate(input)}else{
+ const r=await fetch('/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)})
+ if(!r.ok)throw Error('Check the input lengths and required fields.')
+ data=await r.json()}
+ if(ticket!==revision)return
+ current=data;$('result').innerHTML=render(data);$('save').disabled=false
+ }catch(e){$('result').textContent=e.message}finally{$('go').disabled=false}
+}
+$('save').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=u;a.download='TraceDesk-result.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+$('go').onclick=run
+document.querySelectorAll('textarea,select,input').forEach(e=>e.addEventListener('input',reset))
+const payload=()=>({query:$('q').value,area:$('area').value,use_model:$('local').checked})
+const samples={'SQLite':'IntegrityError: FOREIGN KEY constraint failed','CSV':'CSV export rejects an extra field','JSON':'JSONDecodeError: Expecting property name enclosed in double quotes','Ambiguous':'IntegrityError: UNIQUE constraint failed: sales.id','Unrelated':'How can I ask for annual leave?'}
+for(const [k,v] of Object.entries(samples)){let b=document.createElement('button');b.textContent=k;b.onclick=()=>{$('q').value=v;$('area').value='All';run()};$('chips').appendChild(b)}
+function render(d){
+ const h=d.hits[0]
+ let html=d.answer?'<div class="note"><div class="eyebrow">'+esc(h.area)+' · '+esc(h.id)+' · '+h.score.toFixed(3)+'</div><h2>'+esc(h.title)+'</h2><p>'+esc(d.answer)+'</p><small>'+esc(d.citation)+' · '+esc(d.mode)+'</small></div>':'<div class="note warn"><b>'+esc(d.status)+'</b><p>'+esc(d.reason)+'</p></div>'
+ if(d.answer)html+=['inspect','action','verify'].map((k,i)=>d.citation.endsWith('/ '+k)?'':'<div class="steps"><div class="num">'+['?','→','✓'][i]+'</div><div><b>'+['Inspect','Suggested change','Verify'][i]+'</b><p>'+esc(h[k])+'</p></div></div>').join('')
+ const rest=d.hits.slice(d.answer?1:0)
+ if(rest.length)html+='<div class="eyebrow">Additional matches</div>'+rest.map(x=>'<details><summary>'+esc(x.id)+' · '+esc(x.title)+' ('+x.score.toFixed(3)+')</summary><p>'+esc(x.inspect)+'</p></details>').join('')
+ return html
+}
+run()
+
+</script></html>
